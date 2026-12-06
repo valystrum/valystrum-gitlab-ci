@@ -13,11 +13,12 @@ stages:
   - test
 
 include:
-  # From the CI/CD Catalog on GitLab.com, at a released version. On another GitLab instance, see README.md.
-  - component: $CI_SERVER_FQDN/valystrum/valystrum-gitlab-ci/security-scan@1.0.0
+  # The templates from GitHub, at a released tag. To include them as CI/CD components instead, from the GitLab.com
+  # mirror or your own copy of this project, see README.md ("As a CI/CD component").
+  - remote: https://raw.githubusercontent.com/valystrum/valystrum-gitlab-ci/2.0.0/templates/security-scan.yml
     inputs:
       url: https://app.valystrum.io/api/v1/acme/pipeline/scan
-  - component: $CI_SERVER_FQDN/valystrum/valystrum-gitlab-ci/sbom@1.0.0
+  - remote: https://raw.githubusercontent.com/valystrum/valystrum-gitlab-ci/2.0.0/templates/sbom.yml
     inputs:
       url: https://app.valystrum.io/api/v1/acme/sbom/ingest
       # This job uploads the whole project from the default branch: what it no longer lists is removed in Valystrum.
